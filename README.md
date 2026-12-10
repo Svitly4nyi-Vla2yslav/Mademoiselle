@@ -15,7 +15,7 @@ The engine maps scroll progress to the actual manifest's frame count; works in b
 
 ## Status
 
-Prototype only. Verify media rights and whether generated scenes match the actual café before public deployment. Prices, contacts, opening hours, legal details and menu are not yet confirmed. Search indexing is disabled intentionally. No automatic deployment configured.
+Prototype only. Verify media rights and whether generated scenes match the actual café before public deployment. Prices, contacts, opening hours, legal details and menu are not yet confirmed. Search indexing is disabled intentionally. The repository includes Netlify build settings and CI smoke-tests the live site, but it does not contain a deployment workflow; publishing is handled outside this workflow.
 
 ## Checks
 
