@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { motionEnabled, setMotionEnabled, subscribeMotion } from '../lib/motion';
-import { FoodCarousel } from './FoodCarousel';
 
 const media = import.meta.env.BASE_URL + 'media/';
 const links = [
@@ -41,7 +40,6 @@ export function Decoration() {
     </g><circle cx="130" cy="8" r="3" fill="currentColor"/>
   </svg>;
 }
-export function Speisekarte(){return <FoodCarousel/>;}
 export function pointerMotion(event: PointerEvent<HTMLElement>, kind: 'tilt'|'magnet') {
   if (!motionEnabled() || event.pointerType !== 'mouse') return;
   const el=event.currentTarget, r=el.getBoundingClientRect();

@@ -115,10 +115,6 @@ h1,h2 { letter-spacing: -.055em; }
 .visit .editorial-index { color: #fff1; }
 .text-link { display: inline-flex; align-items: center; gap: 1rem; min-height: 44px; padding: .5rem 0; border-bottom: 1px solid currentColor; text-transform: uppercase; font: 600 .72rem/1.5 var(--ui); letter-spacing: .12em; }
 .menu-preview { width: min(100%, 1100px); display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin-top: 3rem; text-align: left; }
-.menu-preview article { border-top: 1px solid #87545a88; padding: 1.5rem 1rem 1rem; }
-.menu-preview article > span { font: .75rem var(--ui); color: #68474b; }
-.menu-preview h3 { font-size: clamp(1.5rem,3vw,2.3rem); font-weight: 400; line-height: 1.1; margin: .7rem 0; }
-.menu-preview p { font-size: 1rem; line-height: 1.6; color: var(--espresso); margin: 0; }
 .editorial > .concept-note { font: .78rem/1.6 var(--ui); max-width: 65ch; margin-top: 2rem; }
 .gallery { padding: clamp(3rem,8vw,8rem) clamp(1.5rem,6vw,6rem); background: var(--ivory); color: var(--teal); }
 .gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; max-width: 1440px; margin: 0 auto 2.5rem; }
@@ -148,7 +144,6 @@ h1,h2 { letter-spacing: -.055em; }
   .gallery-grid, .menu-preview { grid-template-columns: 1fr; }
   .gallery-image { aspect-ratio: 5/4; }
   .menu-preview { gap: .4rem; margin-top: 1.5rem; }
-  .menu-preview article { padding: 1rem .3rem; }
 }
 @media(max-height:520px) and (orientation:landscape) {
   .sequence-copy,.sequence--right .sequence-copy { padding: 4.8rem 0 2rem; }
@@ -251,21 +246,19 @@ html[data-motion="off"] .sequence--portal-source { pointer-events: auto; }
 .flourish { width:clamp(130px,24vw,260px); height:auto; color:#8e673e; margin:0 0 1.6rem; overflow:visible; }
 .flourish-lines path { stroke-dasharray:1; stroke-dashoffset:var(--draw,0); }
 .visit .flourish { color:#e8c896; }
-.menu-experience { width:min(100%,1100px); margin-top:1rem; }
 .menu-preview { width:100%; margin-top:1.5rem; }
 .menu-preview button { color:var(--teal); display:flex; flex-direction:column; align-items:flex-start; position:relative; border:1px solid #87545a70; background:transparent; padding:1.2rem; min-height:95px; cursor:pointer; text-align:left; font:400 clamp(1.25rem,2.4vw,2rem)/1.1 var(--display); }
 .menu-preview button small { font:.7rem var(--ui); margin-bottom:.65rem; }
 .menu-preview button b { position:absolute; right:.8rem; top:.8rem; font:1rem var(--ui); }
 .menu-preview button[aria-pressed=true] { color:var(--ivory); background:var(--teal); border-color:var(--teal); }
 .menu-detail { display:grid; grid-template-columns:1fr 1fr; gap:0; background:var(--ivory); text-align:left; margin-top:1rem; min-height:280px; animation:menuDetail .45s both; }
-.menu-detail picture { min-height:250px; display:block; }
 .menu-detail img { width:100%; height:100%; object-fit:cover; display:block; }
 .menu-detail > div { padding:clamp(1.3rem,4vw,3rem); align-self:center; }
 .menu-detail h3 { font-size:clamp(2rem,4vw,3.8rem); margin:0 0 1rem; font-weight:400; }
 .menu-detail small { display:block; font: .85rem/1.5 var(--ui); margin-bottom:1rem; }
 @keyframes menuDetail {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:1000px) { .site-header > nav { display:none; } .site-header { flex-direction:row; gap:.5rem; } :root { --header-height:78px; } }
-@media(max-width:767px) { .site-header { padding:.65rem .8rem; } .brand span { font-size:.72rem; letter-spacing:.09em; } .brand em { font-size:.8rem; } .header-controls {gap:.35rem;} .motion-switch,.nav-toggle {font-size:.64rem;padding:.45rem .55rem;} #start .sequence-copy {padding-top:clamp(6.5rem,19svh,10rem);} .film-indicator {bottom:1.6rem;right:1.5rem;} .full-menu-body {grid-template-columns:1fr;} .full-menu-photo {display:none;} .menu-detail {grid-template-columns:1fr;} .menu-detail picture {height:210px;min-height:0;} .menu-preview button {min-height:60px;padding:.65rem 1rem;} }
+@media(max-width:767px) { .site-header { padding:.65rem .8rem; } .brand span { font-size:.72rem; letter-spacing:.09em; } .brand em { font-size:.8rem; } .header-controls {gap:.35rem;} .motion-switch,.nav-toggle {font-size:.64rem;padding:.45rem .55rem;} #start .sequence-copy {padding-top:clamp(6.5rem,19svh,10rem);} .film-indicator {bottom:1.6rem;right:1.5rem;} .full-menu-body {grid-template-columns:1fr;} .full-menu-photo {display:none;} .menu-detail {grid-template-columns:1fr;} .menu-preview button {min-height:60px;padding:.65rem 1rem;} }
 html[data-motion="off"] .full-menu,html[data-motion="off"] .full-menu nav a,html[data-motion="off"] .menu-detail {animation:none!important;}
 html[data-motion="off"] .gallery-card,html[data-motion="off"] .magnetic {transform:none!important;}
 html[data-motion="off"] .gallery-image {clip-path:none!important;}

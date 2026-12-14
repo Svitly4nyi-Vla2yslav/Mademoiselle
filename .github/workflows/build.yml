@@ -21,6 +21,23 @@ jobs:
         env:
           TEST_SITE_URL: https://mademoiselle-gourmet-cafe.netlify.app/
         run: npm run test:scroll
+      - name: Checkout unchanged baseline
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+      - name: Measure before and after (Chromium)
+        if: github.event_name == 'pull_request'
+        run: |
+          npm ci --no-audit --no-fund --prefix baseline
+          npm run build --prefix baseline
+          node scripts/measure-motion.mjs
+      - name: Test WebP candidates without replacing production images
+        if: github.event_name == 'pull_request'
+        run: |
+          command -v ffmpeg
+          node scripts/compare-media.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

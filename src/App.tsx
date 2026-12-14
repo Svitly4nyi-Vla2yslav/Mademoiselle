@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ScrollSequence from './components/ScrollSequence';
-import { MotionSwitch, FullNavigation, Decoration, Speisekarte, pointerMotion, resetPointer } from './components/MotionDetails';
+import { MotionSwitch, FullNavigation, Decoration, pointerMotion, resetPointer } from './components/MotionDetails';
 import { motionEnabled, subscribeMotion } from './lib/motion';
-import { BrandLogo } from './components/FoodCarousel';
+import { BrandLogo, FoodCarousel } from './components/FoodCarousel';
 import { CookieSettings, CookieLink } from './components/CookieSettings';
 import ReservationForm from './components/ReservationForm';
 import './reservation.css';
@@ -135,7 +135,7 @@ export default function App() {
           <Decoration/>
           <h2 id="sweet">Ein bisschen<br/><i>Lebensfreude.</i></h2>
           <p>Kaffee, Gespräche und die Freude an einem besonderen Augenblick.</p>
-          <Speisekarte/>
+          <FoodCarousel/>
           <p className="concept-note">Speisekarten-Konzept · Das tatsächliche Angebot und die Preise sind noch nicht bestätigt.</p>
         </section>
         <ScrollSequence id="ambiente" scene="interior" scrollLength={210} align="left">
