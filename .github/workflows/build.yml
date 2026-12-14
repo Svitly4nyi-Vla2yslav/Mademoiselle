@@ -36,7 +36,11 @@ jobs:
       - name: Test WebP candidates without replacing production images
         if: github.event_name == 'pull_request'
         run: |
-          command -v ffmpeg
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version
           node scripts/compare-media.mjs
       - uses: actions/upload-artifact@v4
         if: always()
