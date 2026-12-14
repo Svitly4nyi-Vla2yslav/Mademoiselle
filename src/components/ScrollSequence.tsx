@@ -65,6 +65,7 @@ export default function ScrollSequence({ id, scene, children, priority = false, 
       let active = false;
       let started = false;
       let lastImage: HTMLImageElement | undefined;
+      let drawnImage: HTMLImageElement | undefined;
       let raf = 0;
       let observer: IntersectionObserver | undefined;
       const render = () => {
@@ -87,7 +88,10 @@ export default function ScrollSequence({ id, scene, children, priority = false, 
           surface.dataset.frame = String(selected);
         }
         if (lastImage) {
-          drawCover(ctx, lastImage, surface.width, surface.height);
+          if (drawnImage !== lastImage) {
+            drawCover(ctx, lastImage, surface.width, surface.height);
+            drawnImage = lastImage;
+          }
           surface.classList.add('is-ready');
           showStatus('ready','Film · '+(Number(surface.dataset.frame)+1)+' / '+(manifest?.frameCount ?? 0));
         }
@@ -112,7 +116,12 @@ export default function ScrollSequence({ id, scene, children, priority = false, 
         const h = Math.max(1, Math.round(rect.height * ratio));
         if (surface.width !== w || surface.height !== h) {
           surface.width = w; surface.height = h;
-          if (lastImage) drawCover(ctx, lastImage, w, h);
+          // Resizing clears the canvas, even when the frame has not changed.
+          drawnImage = undefined;
+          if (lastImage) {
+            drawCover(ctx, lastImage, w, h);
+            drawnImage = lastImage;
+          }
           scheduleRender();
         }
       };

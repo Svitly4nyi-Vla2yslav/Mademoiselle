@@ -19,6 +19,8 @@ try {
   for (const [variant,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]]) {
     const page = await browser.newPage({viewport,deviceScaleFactor:1,isMobile:variant==='mobile',hasTouch:variant==='mobile',reducedMotion:'reduce'});
     const errors=[];
+    let brandRequests=0;
+    page.on('request',request=>{if(new URL(request.url()).pathname.endsWith('/brand/assets.json'))brandRequests++;});
     page.on('pageerror',error=>errors.push(error.message));
     if(live) {
       // Netlify publishes independently of CI; do not test an older release.
@@ -54,6 +56,7 @@ try {
       assert(response.ok()&&response.headers()['content-type']?.startsWith('image/'),'brand image '+name);
     }
     await page.waitForFunction(()=>document.querySelector('.brand-logo').getAttribute('src').endsWith('logo-light.webp'));
+    if(!live) assert.equal(brandRequests,1,'brand manifest shared by header and menu');
     assert.equal(await page.locator('html').getAttribute('data-motion'),'on','motion starts enabled even with system reduced-motion');
     assert.equal(await page.locator('.motion-switch').getAttribute('aria-pressed'),'true');
     await page.emulateMedia({reducedMotion:'no-preference'});
@@ -201,6 +204,7 @@ try {
     await menu.nth(2).click();
     assert.equal(await page.locator('.menu-detail').getAttribute('data-category'),'2');
     await page.waitForFunction(()=>document.querySelector('.food-detail').dataset.art==='generated'&&document.querySelector('.food-card.is-active img')?.naturalWidth>0);
+    if(!live) assert.equal(await page.locator('.food-card .product-art').count(),0,'no hidden SVGs in generated dessert cards');
     const stageFood=page.locator('.food-stage');
     await stageFood.scrollIntoViewIfNeeded();
     await page.evaluate(()=>document.activeElement?.blur());
@@ -216,6 +220,7 @@ try {
     assert.equal(await page.locator('.food-detail').getAttribute('data-active'),before);
     assert.equal(await page.locator('.food-card').count(),6);
     await menu.nth(0).click();
+    if(!live) assert.equal(await page.locator('.food-card .product-art').count(),1,'only active coffee keeps layer SVG');
     await page.getByRole('button',{name:'Schichten entdecken'}).click();
     assert.equal(await page.locator('.food-card.is-active .product-art.exploded').count(),1);
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('.food-card.is-active .art-glass')).transform!=='none');
@@ -241,6 +246,16 @@ try {
       });
       await page.waitForFunction(id=>document.querySelector('.food-detail').dataset.active!==id,pausedAt);
       assert.notEqual(await page.locator('.food-detail').getAttribute('data-active'),pausedAt,'mobile swipe');
+    }
+    if(!live){
+      // A broken generated image must reveal its own vector fallback.
+      const fallbackPage=await browser.newPage({viewport});
+      try {
+        await fallbackPage.route('**/brand/menu/espresso.webp',route=>route.abort());
+        await fallbackPage.goto(url);
+        await fallbackPage.waitForFunction(()=>document.querySelector('.food-detail')?.dataset.art==='generated'&&document.querySelector('.food-card.is-active .product-art')?.getClientRects().length>0);
+        assert.equal(await fallbackPage.locator('.food-card.is-active img').count(),0);
+      } finally { await fallbackPage.close(); }
     }
     console.log(variant+' menu category interactions: passed');
     // Exercise actual computed visual states, not just DOM presence.
