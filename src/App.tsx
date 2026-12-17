@@ -1,3 +1,4 @@
+import { DeveloperCredit } from './DeveloperCredit';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -157,7 +158,7 @@ export default function App() {
         </section>
         <ReservationForm/>
       </main>
-      <footer><span>MADEMOISELLE <em>Gourmet Café</em></span><small>Designkonzept · KI-Visualisierungen · Keine offizielle Café-Website</small><small>Konzept: VS Web Studio · Motion 4.5 · Maison Collection</small><div className="footer-legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><CookieLink/></div></footer>
+      <footer><span>MADEMOISELLE <em>Gourmet Café</em></span><small>Designkonzept · KI-Visualisierungen · Keine offizielle Café-Website</small><small>Motion 4.5 · Maison Collection</small><div className="footer-legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><CookieLink/></div><DeveloperCredit /></footer>
       <CookieSettings/>
     </>
   );
